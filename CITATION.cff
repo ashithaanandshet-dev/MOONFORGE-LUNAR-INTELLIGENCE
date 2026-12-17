@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use or reference this software, please cite it as below."
+title: "MOONFORGE: AI-Powered Lunar Site Intelligence"
+type: software
+abstract: >-
+  An educational Streamlit prototype demonstrating transparent multi-criteria
+  decision analysis, candidate comparison, and synthetic lunar terrain visualization.
+license: MIT
