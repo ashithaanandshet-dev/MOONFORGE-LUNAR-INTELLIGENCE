@@ -1,174 +1,215 @@
 # 🌕 MOONFORGE
 
-### Lunar Landing & Habitat Site-Selection Mission Console
+### AI-Powered Lunar Site Intelligence
 
-An interactive educational prototype for exploring lunar landing and habitat-site screening through transparent multi-criteria decision analysis (MCDA), synthetic terrain visualization, and candidate-site comparison.
+**Forging humanity's next home beyond Earth.**
 
-> **Important — research integrity:** The bundled candidate records, procedural terrain, terrain layers, illumination controls, and telemetry are synthetic or illustrative demonstration inputs. They are not NASA measurements, LOLA elevation products, validated lunar ephemerides, or engineering assessments. This project is not a landing-safety tool and must not be used for operational mission decisions.
+MOONFORGE is an interactive lunar site-selection and analysis platform designed to explore potential landing and habitat locations through multi-criteria decision analysis (MCDA), terrain visualization, configurable mission constraints, and candidate-site comparison.
+
+\<p align="center">   \<a href="[https://moonforge-lunar-intelligence-lyz28ayxrkf4bxatvs3iuh.streamlit.app/](https://moonforge-lunar-intelligence-lyz28ayxrkf4bxatvs3iuh.streamlit.app/)">\<strong>🚀 Launch Live Dashboard\</strong>\</a>   \&nbsp; | \&nbsp;   \<a href="[https://github.com/ashithaanandshet-dev/MOONFORGE-LUNAR-INTELLIGENCE](https://github.com/ashithaanandshet-dev/MOONFORGE-LUNAR-INTELLIGENCE)">\<strong>GitHub Repository\</strong>\</a> \</p>
 
 ---
 
-## Mission console
+## 🌑 Project Overview
 
-MOONFORGE combines a Streamlit dashboard with a transparent scoring module. The interface is organized around mission constraints, a terrain viewport, and a candidate-site dossier.
+Selecting suitable locations for future lunar missions requires considering multiple environmental and operational factors.
 
-### Main capabilities
+MOONFORGE provides an interactive environment to explore these factors and understand how different criteria influence candidate-site rankings.
 
-- **Mission modes:** EDL and Habitat screening presets.
-- **Configurable MCDA:** adjust criterion weights and screening constraints.
-- **Candidate dossier:** inspect the selected candidate's relative score and illustrative telemetry.
-- **2.5D terrain viewport:** inspect a synthetic crater field with selectable screening overlays.
-- **Lunar-cycle control:** explore illustrative illumination and Earth-visibility values over a notional cycle.
-- **Candidate comparison:** review a comparison matrix and scatter plot.
-- **Conceptual base layout:** view schematic placement of habitat modules, landing pad, and solar-array tower.
-- **3D Terrain Lab:** rotate and zoom a procedural crater surface; adjust simulated Sun azimuth/elevation and vertical exaggeration; switch between elevation, simulated illumination, slope/roughness, and suitability visualization layers.
-- **Explainability:** inspect weighted MCDA contributions. These are not SHAP values and do not come from a trained ML model.
-- **CSV workflow:** use the bundled example dataset and review the documented input schema.
+The platform brings together:
 
-## Preview
+- Configurable mission constraints.
+- Weighted multi-criteria decision analysis.
+- Interactive 2D lunar terrain visualization.
+- Procedural 3D terrain exploration.
+- Candidate-site comparison.
+- Explainable scoring contributions.
+- Conceptual lunar base-layout visualization.
 
-Screenshots can be added to `docs/screenshots/` and embedded here when clean, presentation-ready captures are available. Capture the dashboard at a readable browser zoom with notifications and unrelated windows hidden.
+## ✨ Key Features
 
-## Quick start
+| Feature             | Description                                           |
+| ------------------- | ----------------------------------------------------- |
+| Mission Modes       | EDL and Habitat screening presets                     |
+| MCDA Engine         | Configurable weights and relative candidate scoring   |
+| Terrain Viewport    | Interactive 2D terrain and screening overlays         |
+| Candidate Dossier   | Detailed candidate information and suitability score  |
+| Site Comparison     | Compare candidate locations and criteria              |
+| 3D Terrain Lab      | Explore procedural lunar terrain                      |
+| Base Layout Concept | Visualize a conceptual lunar settlement arrangement   |
+| Explainability      | Inspect weighted contributions to candidate scores    |
+| CSV Workflow        | Load candidate data using the documented input schema |
+
+## 🛰️ Technology Stack
+
+- **Language:** Python
+- **Dashboard:** Streamlit
+- **Data Processing:** Pandas, NumPy
+- **Visualization:** Plotly
+- **Testing:** Pytest
+- **Deployment:** Streamlit Community Cloud
+- **Version Control:** Git and GitHub
+
+## 🧠 How the Scoring Engine Works
+
+MOONFORGE uses a transparent weighted multi-criteria decision analysis approach.
+
+The scoring engine evaluates four criteria:
+
+1. Sunlight duration — higher values are preferred.
+2. Terrain slope — lower values are preferred.
+3. Ice-evidence indicator — higher values are preferred.
+4. Hazard clearance — greater clearance is preferred.
+
+The overall score is calculated using:
+
+[
+S = w_1S_1+w_2S_2+w_3S_3+w_4S_4
+]
+
+Where:
+
+- (S) is the overall relative suitability score.
+- (S_i) represents the normalized criterion score.
+- (w_i) represents the normalized criterion weight.
+
+Weights are automatically normalized so their relative contributions sum to 100%.
+
+The resulting score is a relative comparison within the supplied candidate dataset, not a probability of mission success.
+
+## 🏗️ Project Architecture
+
+```text
+MOONFORGE/
+│
+├── app.py
+│
+├── luna_site/
+│   ├── __init__.py
+│   └── scoring.py
+│
+├── data/
+│   ├── sample_candidate_sites.csv
+│   ├── README.md
+│   └── raw/
+│
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── SCIENTIFIC_SCOPE.md
+│   └── screenshots/
+│
+├── tests/
+│   └── test_scoring.py
+│
+├── requirements.txt
+├── CITATION.cff
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
+```
+
+## ⚙️ Installation and Setup
 
 ### Requirements
 
 - Python 3.10 or newer
-- Windows, macOS, or Linux
-- A modern browser
+- Git
+- Modern web browser
 
-### Windows PowerShell
+### Windows
 
 ```powershell
-# Open a terminal in the repository root (the folder containing app.py)
+git clone https://github.com/ashithaanandshet-dev/MOONFORGE-LUNAR-INTELLIGENCE.git
+
+cd MOONFORGE-LUNAR-INTELLIGENCE
+
 python -m venv .venv
+
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+
 python -m pip install -r requirements.txt
+
 python -m streamlit run app.py
 ```
 
 ### macOS / Linux
 
 ```bash
+git clone https://github.com/ashithaanandshet-dev/MOONFORGE-LUNAR-INTELLIGENCE.git
+
+cd MOONFORGE-LUNAR-INTELLIGENCE
+
 python3 -m venv .venv
+
 source .venv/bin/activate
-python -m pip install --upgrade pip
+
 python -m pip install -r requirements.txt
+
 python -m streamlit run app.py
 ```
 
-Streamlit prints a local address, normally `http://localhost:8501`.
+Open the local address displayed by Streamlit, normally:
 
-### Run the tests
+`http://localhost:8501`
 
-From the repository root:
+### Run Tests
 
 ```bash
 python -m pytest -q
 ```
 
-## How the scoring works
+## 📊 Dataset Information
 
-The scoring engine in [`luna_site/scoring.py`](luna_site/scoring.py) validates required fields and numeric ranges, min–max normalizes each criterion to a 0–100 scale, normalizes user-provided weights to sum to one, and computes a weighted sum.
+The bundled candidate-site dataset is synthetic demonstration data.
 
-\[
-S = w_{sun}S_{sun} + w_{slope}S_{slope} + w_{ice}S_{ice} + w_{hazard}S_{hazard}
-\]
-
-- Higher sunlight duration is preferred.
-- Lower slope is preferred.
-- Higher user-defined ice-evidence indicator is preferred.
-- Greater hazard clearance is preferred.
-
-The normalization is relative to the rows in the supplied candidate dataset. Consequently, a candidate's score can change when the comparison set changes. If a criterion has the same value for every candidate, it receives a neutral score of 50. Dashboard screening penalties are additional user-configurable prototype assumptions; they are not certified engineering thresholds.
-
-## Input data
-
-See [`data/README.md`](data/README.md) for the CSV schema. Required columns:
+The expected CSV fields are:
 
 `site_name, latitude_deg, longitude_deg, sunlight_hours_per_day, slope_deg, ice_evidence_score, hazard_clearance_km`
 
-The bundled [`data/sample_candidate_sites.csv`](data/sample_candidate_sites.csv) is synthetic. If you supply another dataset, document its source, units, coordinate reference system, spatial resolution, observation time, processing steps, and uncertainty. Do not treat a column named `ice_evidence_score` as a physical ice concentration or confirmed resource estimate unless it has a defensible definition and traceable source.
+For details about units, field definitions, and research data requirements, see [`data/README.md`](data/README.md).
 
-## Repository map
+## ⚠️ Scientific Scope and Limitations
 
-```text
-LUNA-SITE-AI/
-├── app.py                       # Streamlit mission-console interface
-├── luna_site/
-│   ├── __init__.py
-│   └── scoring.py                # Validation, normalization, weighted MCDA
-├── data/
-│   ├── sample_candidate_sites.csv # Synthetic demonstration candidates
-│   ├── README.md                 # Input schema and data guidance
-│   └── raw/                      # Reserved for local raw data (ignored by Git)
-├── tests/
-│   └── test_scoring.py           # Scoring-engine tests
-├── docs/
-│   ├── ARCHITECTURE.md
-│   └── SCIENTIFIC_SCOPE.md
-├── requirements.txt
-├── CONTRIBUTING.md
-├── CITATION.cff
-├── LICENSE
-└── README.md
-```
+MOONFORGE is an educational and research-oriented prototype.
 
-## Scientific scope and limitations
+The bundled candidate records, procedural terrain, terrain layers, illumination controls, and telemetry are synthetic or illustrative.
 
-The 3D terrain is generated procedurally in code. Its relief, candidate markers, illumination proxy, roughness layer, and suitability visualization are synthetic. The Sun controls change a visualization input; they do not calculate validated solar ephemerides or physically ray-traced lunar shadows. The 3D terrain suitability layer is a visual demonstration and is not the same as the candidate ranking score.
+They are not validated NASA measurements, LOLA elevation products, physically validated lunar illumination simulations, or engineering assessments.
 
-The dashboard's thermal range, regolith depth, Earth visibility, and related telemetry are illustrative placeholders. The MCDA output is a relative screening score over the supplied candidate set, not a probability of mission success or a certified landing-site ranking.
+The MCDA score is a relative screening result and must not be interpreted as a certified landing-site ranking or mission-success probability.
 
-Read [`docs/SCIENTIFIC_SCOPE.md`](docs/SCIENTIFIC_SCOPE.md) before interpreting outputs or extending the project with external data.
+Before using real lunar datasets, coordinate systems, spatial resolution, observation times, uncertainty, processing methods, and source citations must be documented.
 
-## Research roadmap
+Read [`docs/SCIENTIFIC_SCOPE.md`](docs/SCIENTIFIC_SCOPE.md) before interpreting or extending the platform.
 
-1. Ingest traceable lunar datasets from authoritative archives and preserve product identifiers and citations.
-2. Select and document coordinate reference systems; implement reprojection and spatial alignment.
-3. Derive slope and roughness from a suitable lunar DEM with documented pixel scale and uncertainty.
-4. Implement time-dependent illumination analysis using validated geometry and ephemeris inputs.
-5. Define remote-sensing evidence layers precisely; avoid treating proxy scores as measured resource abundance.
-6. Add uncertainty propagation, sensitivity analysis, and independent validation against published sources.
-7. Add domain-reviewed landing constraints before making any engineering claims.
+## 🔬 Future Research Directions
 
-Potential starting points:
+- Integration of authoritative lunar elevation datasets.
+- Real lunar illumination and shadow analysis.
+- Improved slope and terrain roughness estimation.
+- Traceable remote-sensing resource evidence layers.
+- Uncertainty propagation and sensitivity analysis.
+- Independent validation using published lunar research.
+- More detailed landing and habitat engineering constraints.
+
+## 📚 References and Data Resources
 
 - [NASA Planetary Data System](https://pds.nasa.gov/)
 - [NASA Lunar Reconnaissance Orbiter](https://science.nasa.gov/mission/lro/)
 - [NASA Moon Trek](https://trek.nasa.gov/moon/)
 
-## GitHub setup
+## 👨‍🚀 Project
 
-1. Create a **public** repository named `LUNA-SITE-AI` (or your preferred name) on GitHub.
-2. Extract this project ZIP and open the inner `LUNA-SITE-AI` folder in VS Code.
-3. Review the files and make sure no `.venv`, secrets, private data, or unrelated files are included.
-4. In the VS Code terminal, run:
+**MOONFORGE — AI-Powered Lunar Site Intelligence**
 
-```bash
-git init
-git add .
-git commit -m "Initial release: MOONFORGE lunar intelligence console"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/LUNA-SITE-AI.git
-git push -u origin main
-```
+Developed as an aerospace-oriented AI and data-analysis project exploring future lunar landing and habitat-site selection.
 
-Replace `YOUR-USERNAME` with your GitHub username and use the repository URL GitHub gives you. If Git asks you to authenticate, complete the browser sign-in prompt.
+**Developer:** Punith Kumar B S
 
-## License
+**Live Demo:** [https://moonforge-lunar-intelligence-lyz28ayxrkf4bxatvs3iuh.streamlit.app/](https://moonforge-lunar-intelligence-lyz28ayxrkf4bxatvs3iuh.streamlit.app/)
 
-See [`LICENSE`](LICENSE).
+**Repository:** [https://github.com/ashithaanandshet-dev/MOONFORGE-LUNAR-INTELLIGENCE](https://github.com/ashithaanandshet-dev/MOONFORGE-LUNAR-INTELLIGENCE)
 
-## Mission Control 6.0 interface improvements
+---
 
-- Improved Plotly colorbar placement and reduced unused modebar controls.
-- Replaced the compact radial gauge with a readable suitability progress indicator.
-- Shortened telemetry labels and retained precise values in metric tooltips.
-- Added live weight-total feedback; MCDA weights are normalized automatically during scoring.
-- Added a one-click reset for mission weights and screening constraints.
-- Cached candidate ranking and procedural terrain geometry to reduce repeated computation.
-- The candidate selector remains the shared source of truth for the 2D viewport, dossier, and 3D terrain markers.
-
-The secondary analysis views remain grouped in Streamlit tabs. All terrain, illumination, telemetry, and candidate records remain illustrative synthetic demo data unless explicitly identified otherwise.
+*Forging humanity's next home beyond Earth. 🌕*
